@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <link rel="icon" href="data:," />
+    <title>Hands Take Stage</title>
+    <script type="module" crossorigin src="./assets/index-rhd61vpW.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/light-system-9k9XGguP.js">
+    <link rel="modulepreload" crossorigin href="./assets/voice-Bz9hyRVQ.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DBB0fzsH.css">
+  </head>
+  <body style="margin: 0">
+    <div id="scene-container"></div>
+    <!-- Shown only with ?emu (desktop / phone trial). Judges on a headset never see it. -->
+    <div id="emu-help" hidden style="position:fixed;z-index:2147483000;left:12px;right:12px;top:12px;max-width:440px;margin:0 auto;box-sizing:border-box;padding:14px 16px;border-radius:14px;background:#fffaf0;color:#22201f;border:1px solid #2e8b8b;box-shadow:0 6px 24px rgba(0,0,0,.18);font:15px/1.45 system-ui,-apple-system,sans-serif">
+      <b style="font-size:16px">Try it without a headset</b>
+      <ol style="margin:8px 0 8px 20px;padding:0">
+        <li>Tap <b>Got it</b> below, then <b>Enter VR</b> (top right).</li>
+        <li>Tap <b>Raise hand</b>, then <b>Open hand</b> / <b>Close hand</b> to make the puppet talk.</li>
+        <li><b>Pinch</b> or <b>Thumb swipe</b> = next line.</li>
+      </ol>
+      <p style="margin:0 0 6px"><b>Nothing is sent or saved. No account. Free.</b></p>
+      <p lang="ja" style="margin:0 0 10px;font-size:14px">下の Got it を押してから、右上の Enter VR → Raise hand → Open hand / Close hand。送信・保存・課金はありません。</p>
+      <button type="button" id="emu-help-ok" style="font:inherit;font-weight:700;padding:10px 18px;min-height:44px;border-radius:10px;border:0;background:#2e8b8b;color:#fff">Got it</button>
+    </div>
+    <script>
+      (function () {
+        try {
+          if (!new URLSearchParams(location.search).has('emu')) return;
+          var box = document.getElementById('emu-help');
+          box.hidden = false;
+          document.getElementById('emu-help-ok').addEventListener('click', function () { box.hidden = true; });
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>
