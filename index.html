@@ -14,9 +14,15 @@
     <link rel="stylesheet" crossorigin href="./assets/index-DBB0fzsH.css">
   </head>
   <body style="margin: 0">
-    <div id="scene-container"></div>
+    <main>
+      <h1 style="color:#fffaf0;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)">Hands Take Stage</h1>
+      <div id="scene-container"></div>
+      <!-- Filled only when "Enter VR" has not appeared, so the page is never just black. -->
+      <p id="stage-note" role="status" style="position:fixed;z-index:2147482999;left:12px;right:12px;bottom:12px;max-width:440px;margin:0 auto;box-sizing:border-box;color:#fffaf0;font:15px/1.5 system-ui,sans-serif"></p>
+      <noscript><p style="position:fixed;left:12px;top:12px;color:#fffaf0;background:#22201f;padding:12px">This puppet stage needs JavaScript and 3D graphics (WebGL).</p></noscript>
+    </main>
     <!-- Shown only with ?emu (desktop / phone trial). Judges on a headset never see it. -->
-    <div id="emu-help" hidden style="position:fixed;z-index:2147483000;left:12px;right:12px;top:12px;max-width:440px;margin:0 auto;box-sizing:border-box;padding:14px 16px;border-radius:14px;background:#fffaf0;color:#22201f;border:1px solid #2e8b8b;box-shadow:0 6px 24px rgba(0,0,0,.18);font:15px/1.45 system-ui,-apple-system,sans-serif">
+    <div id="emu-help" role="region" aria-label="Try it without a headset" hidden style="position:fixed;z-index:2147483000;left:12px;right:12px;top:12px;max-width:440px;margin:0 auto;box-sizing:border-box;padding:14px 16px;border-radius:14px;background:#fffaf0;color:#22201f;border:1px solid #2e8b8b;box-shadow:0 6px 24px rgba(0,0,0,.18);font:15px/1.45 system-ui,-apple-system,sans-serif">
       <b style="font-size:16px">Try it without a headset</b>
       <ol style="margin:8px 0 8px 20px;padding:0">
         <li>Tap <b>Got it</b> below, then <b>Enter VR</b> (top right).</li>
@@ -25,9 +31,19 @@
       </ol>
       <p style="margin:0 0 6px"><b>Nothing is sent or saved. No account. Free.</b></p>
       <p lang="ja" id="emu-help-ja" hidden style="margin:0 0 10px;font-size:14px">下の Got it を押してから、右上の Enter VR → Raise hand → Open hand / Close hand。送信・保存・課金はありません。</p>
-      <button type="button" id="emu-help-ok" style="font:inherit;font-weight:700;padding:10px 18px;min-height:44px;border-radius:10px;border:0;background:#2e8b8b;color:#fff">Got it</button>
+      <button type="button" id="emu-help-ok" style="font:inherit;font-weight:700;padding:10px 18px;min-height:44px;border-radius:10px;border:0;background:#1f7373;color:#fff">Got it</button>
     </div>
     <script>
+      (function () {
+        var note = document.getElementById('stage-note'), waited = 0;
+        var timer = setInterval(function () {
+          if (document.getElementById('session-button')) { note.textContent = ''; note.style.padding = '0'; clearInterval(timer); return; }
+          if (++waited === 10) {
+            note.style.cssText += ';padding:12px;border-radius:10px;background:#22201f';
+            note.textContent = 'The 3D stage has not started. This page needs a VR headset, or a browser with 3D graphics (WebGL) turned on.';
+          }
+        }, 1000);
+      })();
       (function () {
         try {
           if (!new URLSearchParams(location.search).has('emu')) return;
