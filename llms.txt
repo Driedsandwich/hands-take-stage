@@ -36,7 +36,7 @@ await r.dispatch('run_sequence', {device:'hand-right',idleHand:'keep',body:'fixe
 // Wait at least 450ms between separate advances. No controllers are used.
 // window.__iwer is available only with emu=1. The panel uses the same commands.
 
-Evidence: app/harness/run.mjs -> app/harness-out/summary.json, screenshots, run.webm.
+Evidence: app/harness/run.mjs -> app/harness-out/summary.json, screenshots, run.webm. The harness scripts, their outputs and the npm scripts named in this file are not included in this repository.
 Diagnostic window.__puppetLog timestamps are milliseconds from page navigation.
 
 Take recording / playback (v1, local page memory only):
@@ -152,5 +152,4 @@ Custom cue text is included as text, just as shown on the sign.
 getPlaybackTrace additionally records applied stage-local rightPosition /
 leftPosition, rightRotation / leftRotation, line, speaker and scene for numeric
 replay comparisons. No camera pose is added to the trace or the shared format.
-Verification: npm run test:shares; SHARE=1 node harness/share-run.mjs.
-Sharing capture: node harness/share-capture.mjs (see harness/SHARING.md).
+Verification and capture scripts (harness/, npm run test:shares) are not included in this repository.
