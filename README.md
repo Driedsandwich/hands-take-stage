@@ -12,4 +12,4 @@ A seated, hands-only sock puppet theatre for Meta Quest Browser, built with the 
 
 **Status:** entry for the Meta VR Start Developer Competition 2026. So far it has been tested in browser emulation (Meta's Immersive Web Emulation Runtime) and in desktop and phone browsers, not yet on a Quest headset or iPhone Safari.
 
-**Built with:** Immersive Web SDK (MIT), three.js (MIT), and the Immersive Web Emulation Runtime (MIT, loaded only with `?emu=1`). All visuals and sounds are generated in code.
+**Built with:** Immersive Web SDK (MIT), three.js (MIT), and the Immersive Web Emulation Runtime (MIT, loaded only with `?emu=1`). All visuals and sounds are generated in code. Every bundled library and its license text: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
