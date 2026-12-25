@@ -6,7 +6,7 @@ A seated, hands-only sock puppet theatre for Meta Quest Browser, built with the 
 
 **Try without a headset:** https://driedsandwich.github.io/hands-take-stage/?emu=1&panel=1 runs in a desktop or phone browser with emulated hands and on-screen buttons.
 
-**Share a show:** after you make a take, exit VR and press "Share this take". The show travels inside the link after the `#`, which browsers do not send to a server. Only puppet motion and the script are in the link: no camera view, no audio.
+**Share a show:** after you make a take of up to 30 seconds, exit VR and press "Share this take". The show travels inside the link after the `#`, which browsers do not send to a server. Only puppet motion and the script are in the link: no camera view, no audio.
 
 **For AI agents:** [llms.txt](llms.txt) describes the `window.puppetStage` API and URL parameters.
 
